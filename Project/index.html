@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หารกัน (HanGun) — ระบบหารค่าใช้จ่ายกับเพื่อน</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="เมนูหลัก">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">÷</div>
+        <div class="brand-text">
+          <div class="brand-name">หารกัน <span class="brand-en">HanGun</span></div>
+          <div class="brand-sub">Split Bill · 7-Table DB</div>
+        </div>
+        <button id="btn-close-sidebar" class="icon-btn mobile-only" aria-label="ปิดเมนู">✕</button>
+      </div>
+
+      <!-- Current Viewer Switcher -->
+      <div class="viewer-box">
+        <label for="viewer-select" class="viewer-label">กำลังดูในมุมมองของ</label>
+        <div class="viewer-select-wrap">
+          <span id="viewer-avatar" class="avatar-dot"></span>
+          <select id="viewer-select" class="viewer-select" aria-label="เลือกผู้ใช้ปัจจุบัน"></select>
+        </div>
+      </div>
+
+      <!-- Groups List -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <span>กลุ่มค่าใช้จ่าย</span>
+          <button id="btn-new-group" class="chip-add-btn" type="button">+ สร้างกลุ่ม</button>
+        </div>
+        <nav id="groups-nav" class="groups-nav" aria-label="รายการกลุ่ม"></nav>
+      </div>
+
+      <!-- Utility Navigation -->
+      <div class="sidebar-footer">
+        <button id="nav-friends" class="util-nav-btn" type="button">
+          <span class="util-icon" aria-hidden="true">👥</span>
+          <span>จัดการเพื่อน (Users)</span>
+          <span id="friends-count-pill" class="count-pill">0</span>
+        </button>
+        <button id="nav-db" class="util-nav-btn" type="button">
+          <span class="util-icon" aria-hidden="true">🗄️</span>
+          <span>ฐานข้อมูล (DB Inspector)</span>
+          <span class="count-pill db-pill">7</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-open-sidebar" class="icon-btn mobile-only" aria-label="เปิดเมนู">☰</button>
+          <div id="topbar-title-wrap" class="topbar-title-wrap"></div>
+        </div>
+        <div id="topbar-actions" class="topbar-actions"></div>
+      </header>
+
+      <!-- Group Tabs (shown only in group view) -->
+      <div id="group-tabs-bar" class="tabs-bar hidden" role="tablist" aria-label="แท็บภายในกลุ่ม">
+        <button class="tab-btn active" role="tab" data-tab="overview" aria-selected="true">
+          ภาพรวม &amp; เคลียร์ยอด
+        </button>
+        <button class="tab-btn" role="tab" data-tab="expenses" aria-selected="false">
+          รายการบิล <span id="tab-expenses-count" class="tab-count">0</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="settlements" aria-selected="false">
+          ประวัติโอนเงิน <span id="tab-settlements-count" class="tab-count">0</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="members" aria-selected="false">
+          สมาชิกกลุ่ม <span id="tab-members-count" class="tab-count">0</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Page Container -->
+      <div id="view-container" class="view-container"></div>
+    </main>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div id="modal-panel" class="modal-panel" tabindex="-1"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Hidden file input for JSON import -->
+  <input id="json-import-input" type="file" accept="application/json,.json" class="hidden" />
+
+  <script src="js/db.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
